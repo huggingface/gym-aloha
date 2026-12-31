@@ -155,11 +155,14 @@ class AlohaEnv(gym.Env):
             self._env.task.random.seed(seed)
             self._env.task._random = np.random.RandomState(seed)
 
+        # Keep the explicit-seed layouts unchanged; draw unseeded resets from the env RNG.
+        rng = None if seed is not None else self.np_random
+
         # TODO(rcadene): do not use global variable for this
         if self.task == "transfer_cube":
-            BOX_POSE[0] = sample_box_pose(seed)  # used in sim reset
+            BOX_POSE[0] = sample_box_pose(seed, rng=rng)  # used in sim reset
         elif self.task == "insertion":
-            BOX_POSE[0] = np.concatenate(sample_insertion_pose(seed))  # used in sim reset
+            BOX_POSE[0] = np.concatenate(sample_insertion_pose(seed, rng=rng))  # used in sim reset
         else:
             raise ValueError(self.task)
 

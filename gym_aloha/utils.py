@@ -1,12 +1,13 @@
 import numpy as np
 
 
-def sample_box_pose(seed=None):
+def sample_box_pose(seed=None, rng=None):
     x_range = [0.0, 0.2]
     y_range = [0.4, 0.6]
     z_range = [0.05, 0.05]
 
-    rng = np.random.RandomState(seed)
+    if rng is None:
+        rng = np.random.RandomState(seed)
 
     ranges = np.vstack([x_range, y_range, z_range])
     cube_position = rng.uniform(ranges[:, 0], ranges[:, 1])
@@ -15,13 +16,14 @@ def sample_box_pose(seed=None):
     return np.concatenate([cube_position, cube_quat])
 
 
-def sample_insertion_pose(seed=None):
+def sample_insertion_pose(seed=None, rng=None):
     # Peg
     x_range = [0.1, 0.2]
     y_range = [0.4, 0.6]
     z_range = [0.05, 0.05]
 
-    rng = np.random.RandomState(seed)
+    if rng is None:
+        rng = np.random.RandomState(seed)
 
     ranges = np.vstack([x_range, y_range, z_range])
     peg_position = rng.uniform(ranges[:, 0], ranges[:, 1])
